@@ -1,0 +1,4 @@
+# No third-party dependencies.
+# This SUT is pure Python standard library (re, math, json) so it runs
+# fully offline with nothing to install. The file exists because the
+# uv-python runtime requires a requirements declaration.
