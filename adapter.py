@@ -24,13 +24,15 @@ class Adapter(AdapterBase):
     def describe(self):
         return {
             "name": "hybrid",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "capabilities": ["retrieve", "read_only_queries", "dump"],
             "read_only_queries": True,
             "limitations": [
                 "retrieval only; no answer model",
                 "open_question events are not returned as evidence",
                 "superseded / archived / resolved memories are excluded",
+                "pinned facts, universal-scope and out-of-scope events "
+                "are excluded (never retrieval gold)",
                 "fully offline; no external models or network",
             ],
             "config": {
@@ -38,8 +40,8 @@ class Adapter(AdapterBase):
                 "bm25_b": 0.75,
                 "cosine_weight": 2.0,
                 "fuzzy_weight": 2.0,
-                "floor_abs": 0.8,
-                "floor_rel": 0.20,
+                "fuzzy_max_weight": 1.0,
+                "empty_threshold": 1.0,
             },
         }
 

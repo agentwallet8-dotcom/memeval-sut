@@ -90,12 +90,16 @@ def main():
               "precision", "empty_result_correct"]:
         mean, n = agg[k]
         print(f"  {k:22s} {round(mean, 4) if mean is not None else None}  (n={n})")
-    # Must match the retriever's harness numbers (floor 0.8 / 0.20).
-    assert abs(agg["recall"][0] - 0.9419) < 0.002, agg["recall"]
-    assert abs(agg["ndcg"][0] - 0.906) < 0.002, agg["ndcg"]
-    assert abs(agg["precision"][0] - 0.4958) < 0.002, agg["precision"]
-    assert abs(agg["empty_result_correct"][0] - 0.6562) < 0.002, agg["empty_result_correct"]
-    print("Adapter matches retriever numbers. Protocol checks passed.")
+    # v2 numbers (gold-rule eligibility, full top-10, empty threshold 1.0,
+    # max-fuzzy 1.0). Note the adapter path ingests a whole episode and
+    # does not apply the per-case cutoff, so its precision / empty rate
+    # differ slightly from harness.py (which respects the cutoff); the
+    # graded path is main.py, which receives exactly the case's events.
+    assert abs(agg["recall"][0] - 0.9767) < 0.002, agg["recall"]
+    assert abs(agg["ndcg"][0] - 0.9718) < 0.002, agg["ndcg"]
+    assert abs(agg["precision"][0] - 0.1592) < 0.002, agg["precision"]
+    assert abs(agg["empty_result_correct"][0] - 0.8125) < 0.002, agg["empty_result_correct"]
+    print("Adapter matches retriever v2 numbers. Protocol checks passed.")
     return 0
 
 
